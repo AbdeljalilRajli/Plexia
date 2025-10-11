@@ -35,9 +35,9 @@ const Navbar = () => {
             <div className="flex-shrink-0">
               <a href="#home" className="flex items-center hover:scale-105 transition-transform duration-300">
                 <img
-                  src="/plexia-logo.png"
+                  src="/plexia-main-logo.png"
                   alt="Plexia - Marketing Agency"
-                  className="h-8 md:h-9 w-auto"
+                  className="h-6 md:h-7 w-auto"
                   height={36}
                   loading="eager"
                   decoding="async"
@@ -76,9 +76,9 @@ const Navbar = () => {
             <div className="flex-shrink-0">
               <a href="#home" className="flex items-center hover:scale-105 transition-transform duration-300">
                 <img
-                  src="/plexia-logo.png"
+                  src="/plexia-main-logo.png"
                   alt="Plexia - Marketing Agency"
-                  className="h-8 md:h-9 w-auto"
+                  className="h-6 md:h-7 w-auto"
                   height={36}
                   loading="eager"
                   decoding="async"
