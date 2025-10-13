@@ -51,8 +51,8 @@ export function ModernServices() {
     <section id="services" className="relative z-20 py-16 lg:py-24">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl lg:text-6xl lg:leading-tight max-w-5xl mx-auto text-center tracking-tight font-medium text-white font-saira">
-            Our Digital Marketing <span className="text-primary">Services</span>
+          <h2 className="text-5xl md:text-7xl font-bold text-slate-100 mb-6 font-orbitron">
+            Our Digital Marketing <span className="text-primary relative">Services</span>
           </h2>
           <p className="text-lg lg:text-xl max-w-3xl my-6 mx-auto text-slate-300 text-center font-normal">
             From social media management to web development, we provide comprehensive digital solutions 
