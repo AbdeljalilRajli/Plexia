@@ -1,0 +1,5 @@
+@layer components {
+  .line { margin: 0; }
+  .large { font-family: var(--font-display); font-size: var(--text-title); letter-spacing: -0.02em; }
+  .line a { text-decoration-thickness: 2px; text-decoration-color: var(--color-accent); }
+}

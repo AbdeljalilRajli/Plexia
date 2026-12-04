@@ -1,0 +1,127 @@
+/* Hallmark · stamp, critique and waivers live in app/styles/global.css */
+@layer pages {
+  /* Hero */
+  .hero { padding-top: clamp(var(--space-xl), 6vh, var(--space-3xl)); padding-bottom: var(--space-2xl); overflow-x: clip; }
+  .heroTop { margin-bottom: var(--space-xl); }
+  .heroMeta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); margin: 0; font-size: var(--text-sm); color: var(--color-muted); padding-bottom: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .heroText { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap-columns); align-items: end; }
+  .title { font-size: var(--text-hero); line-height: 0.92; letter-spacing: -0.045em; max-width: 9ch; }
+  .heroSide { display: grid; gap: var(--space-lg); padding-bottom: 0.6em; }
+  .lead { margin: 0; font-size: var(--text-lead); color: var(--color-ink-2); max-width: 30ch; }
+
+  .reelWrap { margin-top: var(--space-2xl); }
+
+
+  /* Intro */
+  .introText { grid-column: 1 / span 8; font-size: var(--text-section); line-height: 1.08; letter-spacing: -0.03em; max-width: 22ch; }
+  .introSide { grid-column: 10 / span 3; align-self: end; display: grid; gap: var(--space-md); justify-items: start; }
+  .introSide p { margin: 0; }
+  .textLink { display: inline-flex; align-items: center; gap: var(--space-2xs); font-weight: 600; text-underline-offset: 0.3em; min-height: 44px; }
+  .textLink svg { transition: transform var(--dur-short) var(--ease-out); }
+  .textLink:hover svg { transform: translate(2px, -2px); }
+
+  .sectionHead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-lg); margin-bottom: var(--space-2xl); }
+  .sectionHead h2 { font-size: var(--text-display-s); letter-spacing: -0.035em; }
+  .sectionNote { margin: 0; color: var(--color-ink-2); max-width: 34ch; }
+
+  .rows { display: grid; }
+  .moreRow { display: flex; justify-content: center; margin-top: var(--space-3xl); }
+
+  /* Services: rows that open a peek of related work on hover */
+  .services { list-style: none; border-top: var(--rule-hair) solid var(--color-rule); }
+  .services > li { border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .serviceRow {
+    position: relative; display: grid; grid-template-columns: 4rem minmax(0, 5fr) minmax(0, 5fr) 2rem; gap: var(--gap-columns); align-items: center;
+    padding-block: var(--space-xl); text-decoration: none; color: inherit;
+  }
+  .serviceNo { font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+  .serviceName { font-family: var(--font-display); font-size: var(--text-2xl); letter-spacing: -0.03em; line-height: 1.1; transition: color var(--dur-short) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+  .serviceLine { color: var(--color-ink-2); max-width: 46ch; }
+  .serviceIcon { color: var(--color-muted); transition: transform var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+  .servicePeek {
+    position: absolute; right: 12%; top: 50%; width: 240px; border-radius: var(--radius-card); overflow: hidden; pointer-events: none; z-index: 2;
+    opacity: 0; translate: 0 -40%; rotate: 4deg; scale: 0.9;
+    transition: opacity var(--dur-short) var(--ease-out), translate var(--dur-long) var(--ease-out), rotate var(--dur-long) var(--ease-out), scale var(--dur-long) var(--ease-out);
+  }
+  .serviceRow:hover .serviceName, .serviceRow:hover .serviceIcon { color: var(--color-accent); }
+  .serviceRow:hover .serviceName { transform: translateX(12px); }
+  .serviceRow:hover .serviceIcon { transform: rotate(45deg); }
+  @media (hover: hover) and (pointer: fine) {
+    .serviceRow:hover .servicePeek { opacity: 1; translate: 0 -50%; rotate: -3deg; scale: 1; }
+  }
+
+  /* Process: sticky cards stack as the page scrolls */
+  .processGrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; }
+  .processIntro { position: sticky; top: calc(var(--nav-height) + var(--space-xl)); display: grid; gap: var(--space-lg); }
+  .processIntro p { margin: 0; max-width: 36ch; }
+  .processTitle { font-size: var(--text-display-s); letter-spacing: -0.035em; max-width: 12ch; }
+  .stack { list-style: none; display: grid; gap: var(--space-lg); }
+  .stackCard {
+    position: sticky; top: calc(var(--nav-height) + var(--space-xl) + var(--n) * 28px);
+    display: grid; gap: var(--space-md); padding: var(--space-xl); min-height: 300px; border-radius: 20px;
+    background: var(--color-paper); color: var(--color-ink); box-shadow: var(--shadow-lift);
+    /* The band above swaps these for its own; the card takes the page values back. */
+    --color-ink-2: color-mix(in oklab, var(--color-ink) 80%, var(--color-paper)); --color-rule: color-mix(in oklab, var(--color-ink) 16%, var(--color-paper)); --color-focus: var(--color-accent);
+  }
+  .stackHead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); }
+  .stackHead h3 { font-size: var(--text-section); letter-spacing: -0.035em; }
+  .stepNo { order: 2; font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+  .stackCard > p { margin: 0; color: var(--color-ink-2); max-width: 46ch; font-size: var(--text-lead); }
+  .stackCard ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-xs); align-self: end; }
+  .stackCard ul li { font-size: var(--text-sm); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); }
+
+  /* Why Plexia */
+  .principles { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); }
+  .principles li { display: grid; gap: var(--space-sm); align-content: start; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink-2); }
+  .principleNo { font-size: var(--text-sm); color: var(--color-accent); font-variant-numeric: tabular-nums; }
+  .principles h3 { font-size: var(--text-title); letter-spacing: -0.02em; line-height: 1.2; }
+  .principles p { margin: 0; color: var(--color-ink-2); }
+
+  /* Tools */
+  .smallHead { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); letter-spacing: 0; margin-bottom: var(--space-lg); }
+  .toolList { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .toolList li { padding: var(--space-xs) var(--space-lg); border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--color-rule); font-size: var(--text-lead); color: var(--color-ink-2); }
+
+  /* FAQ */
+  .faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); }
+  .faqIntro { display: grid; gap: var(--space-md); align-content: start; }
+  .faqIntro h2 { font-size: var(--text-display-s); letter-spacing: -0.035em; }
+  .faqIntro p { margin: 0; max-width: 30ch; }
+  .faqList { border-top: var(--rule-hair) solid var(--color-ink-2); }
+  .q { border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .q summary {
+    display: flex; justify-content: space-between; gap: var(--space-lg); align-items: center; min-height: 76px; cursor: pointer; list-style: none;
+    font-family: var(--font-display); font-size: var(--text-title); letter-spacing: -0.02em; transition: color var(--dur-short) var(--ease-out);
+  }
+  .q summary::-webkit-details-marker { display: none; }
+  .q summary:hover { color: var(--color-accent); }
+  .qIcon { flex-shrink: 0; color: var(--color-accent); transition: transform var(--dur-long) var(--ease-out); }
+  .q[open] .qIcon { transform: rotate(135deg); }
+  .q p { margin: 0; padding-bottom: var(--space-lg); color: var(--color-ink-2); max-width: 62ch; }
+  .q::details-content { block-size: 0; overflow: clip; transition: block-size var(--dur-long) var(--ease-out), content-visibility var(--dur-long) allow-discrete; }
+  .q[open]::details-content { block-size: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .serviceRow:hover .serviceIcon, .serviceRow:hover .serviceName { transform: none; }
+    .servicePeek, .q::details-content { transition: none; }
+  }
+
+  @media (max-width: 60rem) {
+    .heroText { grid-template-columns: minmax(0, 1fr); }
+    .heroSide { padding-bottom: 0; }
+    .introText, .introSide { grid-column: 1 / -1; }
+    .introSide { margin-top: var(--space-xl); }
+    .serviceRow { grid-template-columns: 2.5rem minmax(0, 1fr) 1.5rem; row-gap: var(--space-xs); padding-block: var(--space-lg); }
+    .serviceLine { grid-column: 2 / 3; }
+    .serviceIcon { grid-row: 1; grid-column: 3; }
+    .servicePeek { display: none; }
+    .processGrid, .faq { grid-template-columns: minmax(0, 1fr); }
+    .processIntro { position: static; margin-bottom: var(--space-xl); }
+    .stackCard { padding: var(--space-lg); min-height: 260px; }
+    .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
+  }
+  @media (max-width: 40rem) {
+    .principles { grid-template-columns: minmax(0, 1fr); }
+    .toolList li { font-size: var(--text-md); }
+  }
+}

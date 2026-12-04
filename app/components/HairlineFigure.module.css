@@ -1,0 +1,21 @@
+@layer components {
+  .figure { display: grid; gap: var(--space-md); }
+  .frame {
+    position: relative; display: grid; place-items: center; padding: var(--space-xl);
+    background: var(--color-paper-2); border-radius: var(--radius-card);
+    --hairline-plate: var(--color-paper-2); --hairline-hi: var(--color-accent); --hairline-edge: var(--color-ink-2);
+    --hairline-mid: var(--color-muted); --hairline-lo: var(--color-rule); --hairline-stroke: 1.1;
+  }
+  .stage { width: min(100%, 720px); aspect-ratio: 5 / 4; }
+  .fallback { position: absolute; inset: var(--space-xl); display: grid; place-items: center; }
+  .fallback > svg { width: min(100%, 440px); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+  .read { min-width: 8ch; font-variant-numeric: tabular-nums; color: var(--color-ink-2); }
+  .slider { display: inline-flex; align-items: center; gap: var(--space-sm); margin-left: auto; min-height: 44px; }
+  .slider input { width: 160px; accent-color: var(--color-accent); }
+  .slider input:disabled { opacity: 0.55; cursor: not-allowed; }
+  @media (max-width: 40rem) {
+    .frame { padding: var(--space-sm); }
+    .slider { margin-left: 0; }
+  }
+}

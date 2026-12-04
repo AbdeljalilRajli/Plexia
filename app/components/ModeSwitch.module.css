@@ -1,0 +1,11 @@
+@layer components {
+  .switch {
+    display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px;
+    padding-inline: var(--space-sm); border: 0; border-radius: var(--radius-pill); cursor: pointer;
+    background: transparent; color: var(--color-ink-2); font-size: var(--text-sm);
+    transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+  }
+  .switch:hover { color: var(--color-ink); background: var(--color-paper-2); }
+  .switch:active { background: var(--color-paper-3); }
+  .label { min-width: 6ch; text-align: left; }
+}

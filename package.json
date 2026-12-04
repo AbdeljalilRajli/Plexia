@@ -1,38 +1,36 @@
 {
-  "name": "eplazza-landing",
+  "name": "plexia",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "react-router dev",
+    "build": "react-router build",
+    "start": "npx vite preview --outDir build/client",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "typecheck": "react-router typegen"
   },
   "dependencies": {
-    "clsx": "^2.1.1",
-    "cobe": "^0.6.5",
-    "framer-motion": "^12.23.16",
+    "@fontsource-variable/unbounded": "^5.3.0",
+    "@lucasmarkes/hairline": "^0.5.1",
     "lucide-react": "^0.544.0",
-    "motion": "^12.23.18",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "react-type-animation": "^3.2.0",
-    "tailwind-merge": "^3.3.1",
-    "three": "^0.180.0"
+    "react-router": "^8.5.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.35.0",
+    "@react-router/dev": "^8.5.3",
     "@types/react": "^19.1.13",
     "@types/react-dom": "^19.1.9",
     "@vitejs/plugin-react": "^5.0.2",
-    "autoprefixer": "^10.4.16",
     "eslint": "^9.35.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.4.0",
-    "postcss": "^8.4.32",
-    "tailwindcss": "^3.3.6",
     "vite": "^7.1.6"
+  },
+  "engines": {
+    "node": ">=20.19"
   }
 }

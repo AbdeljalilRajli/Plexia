@@ -1,0 +1,26 @@
+/* Hallmark · stamp, critique and waivers live in app/styles/global.css */
+@layer components {
+  .intro { display: none; }
+  :global(html.intro-run) .intro {
+    position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: var(--space-md);
+    background: var(--brand-teal-deep); color: var(--brand-paper);
+    border-radius: 0 0 50% 50% / 0 0 0 0;
+    animation: lift 900ms var(--ease-in-out) 750ms both;
+    pointer-events: none;
+  }
+  .mark { overflow: clip; }
+  .mark img { display: block; width: min(56vw, 340px); height: auto; filter: brightness(0) invert(1); animation: rise 700ms var(--ease-out) 80ms both; }
+  .line { margin: 0; font-size: var(--text-sm); opacity: 0; animation: fade 500ms var(--ease-out) 380ms both; }
+
+  @keyframes rise { from { transform: translateY(105%); } }
+  @keyframes fade { to { opacity: 0.85; } }
+  /* The panel lifts with a curved lower edge, like a sheet being pulled up. */
+  @keyframes lift {
+    0% { transform: translateY(0); border-radius: 0 0 50% 50% / 0 0 0 0; }
+    60% { border-radius: 0 0 50% 50% / 0 0 18vh 18vh; }
+    100% { transform: translateY(-110%); border-radius: 0 0 50% 50% / 0 0 30vh 30vh; visibility: hidden; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.intro-run) .intro { display: none; }
+  }
+}

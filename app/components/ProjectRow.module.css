@@ -1,0 +1,31 @@
+/* Hallmark · stamp, critique and waivers live in app/styles/global.css */
+@layer components {
+  .row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl) var(--gap-columns); align-items: center; padding-block: var(--space-3xl); border-top: var(--rule-hair) solid var(--color-rule); }
+  .row:first-child { border-top: 0; padding-top: 0; }
+  .flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .flip .media { order: 2; }
+  .media { display: block; border-radius: var(--radius-card); }
+  .media > div { transition: box-shadow var(--dur-long) var(--ease-out); }
+  .row:has(a:hover) .media > div { box-shadow: var(--shadow-lift); }
+  .body { display: grid; gap: var(--space-md); align-content: center; justify-items: start; }
+  .no { font-size: var(--text-sm); color: var(--color-accent); font-variant-numeric: tabular-nums; }
+  .name { font-size: var(--text-section); letter-spacing: -0.035em; line-height: 1; overflow-wrap: break-word; min-width: 0; }
+  .name a { text-decoration: none; color: inherit; transition: color var(--dur-short) var(--ease-out); }
+  .name a:hover { color: var(--color-accent); }
+  .summary { margin: 0; color: var(--color-ink-2); max-width: 44ch; font-size: var(--text-lead); line-height: 1.45; }
+  .facts { display: grid; width: 100%; margin: var(--space-xs) 0 0; border-top: var(--rule-hair) solid var(--color-rule); }
+  .facts > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); }
+  .facts dt { color: var(--color-muted); }
+  .facts dd { margin: 0; color: var(--color-ink-2); }
+  .more { display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 44px; font-weight: 600; text-underline-offset: 0.3em; }
+  .more svg { transition: transform var(--dur-short) var(--ease-out); }
+  .more:hover svg { transform: translate(2px, -2px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .more svg, .media > div { transition: none; }
+  }
+  @media (max-width: 60rem) {
+    .row, .flip { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-2xl); }
+    .flip .media { order: 0; }
+  }
+}

@@ -1,0 +1,174 @@
+/* Hallmark · shape: Agency (/), Grid and index (/work), Case study (/work/*), Sticky rows (/services), Statement (/about), Form (/contact) · genre: modern-minimal · theme: brand · redesign: full
+ * paper: oklch(24% 0.006 190) · accent: oklch(79% 0.135 180) · display: Unbounded · body: Switzer · hero: headline over a reel of project screens (/), split headline (other pages) · nav: edge-aligned, three roll-hover links, mode switch, a filled "Start a project"; on mobile a teal card that opens as a circle from the toggle · footer: one closing marquee band that is the page's only closing action (skipped on /contact), then four link columns and the disclosure
+ * axes: dark/geometric-sans/chromatic-teal · posture: Committed (one teal field band a page at most) · contrast: pass · fold: pass · v2.0.0
+ * job: hire (the action is "Start a project", in the nav, the hero and the footer band) · brand: Plexia (palette board, Behance) · imagery: the designer's own work shown whole, two product screens (TalentScore, NestLux) and five Behance identities (Cortex IT, Le Palais d'Aya, Wire Up, Hayve, Aquilla), the Hairline mark figure on /about · motion: word-rise headings, clip and fade reveals, scroll-linked drift, marquee bands, sticky stacking process cards, view transitions, all with reduced-motion fallbacks · signature: the showreel under the hero, every project whole at one height */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, an agency page argues little by default; each case study argues with a challenge, an approach and the shipped product, and the footer, FAQ and case notes say plainly that the agency is fictional and the work self-initiated */
+/* Hallmark · waive 1 · --font-display: Unbounded Variable · it stands in for ND Gambit, the Plexia wordmark face, which has no web licence here */
+
+@layer reset, base, components, pages, utilities;
+
+@import "./tokens.css";
+@import "./base.css" layer(base);
+
+@layer base {
+  :root { --display-weight: 450; }
+  body { font-weight: 400; min-height: 100dvh; display: flex; flex-direction: column; }
+  main { flex: 1 0 auto; }
+  h1, h2, h3 { font-weight: var(--display-weight); }
+  h1:focus { outline: none; }
+  h1:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+  strong, b { font-weight: 600; }
+  a { color: inherit; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); transition: text-decoration-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+  a:hover { text-decoration-color: var(--color-accent); }
+  a:active { color: var(--color-accent); }
+  ul, ol { margin: 0; padding: 0; }
+  dl, dd { margin: 0; }
+  figure { margin: 0; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-short); animation-timing-function: var(--ease-out); }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute; left: var(--space-md); top: var(--space-xs); z-index: var(--z-modal);
+    padding: var(--space-xs) var(--space-md); background: var(--color-accent); color: var(--color-accent-ink);
+    border-radius: var(--radius-pill); transform: translateY(-200%); text-decoration: none;
+  }
+  .skip-link:focus-visible { transform: none; }
+
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+
+  .section { padding-block: var(--section-gap); }
+  .section-s { padding-block: var(--section-gap-s); }
+  .section-l { padding-block: var(--section-gap-l); }
+  .section-pad { padding-block: var(--section-gap-s); }
+  .rule-top { border-top: var(--rule-hair) solid var(--color-rule); }
+
+  .head-block { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
+  .muted { color: var(--color-ink-2); }
+
+  /* One primary control style, one quiet one. */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+    min-height: 48px; padding-inline: var(--space-lg); border-radius: var(--radius-pill);
+    background: var(--color-accent); color: var(--color-accent-ink); border: var(--rule-hair) solid transparent;
+    font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer;
+    transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  }
+  .btn:hover { background: color-mix(in oklab, var(--color-accent) 86%, var(--color-ink)); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+  .btn-quiet {
+    display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 48px;
+    padding-inline: var(--space-lg); border-radius: var(--radius-pill);
+    border: var(--rule-hair) solid var(--color-rule); color: var(--color-ink); background: transparent;
+    font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer;
+    transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  }
+  .btn-quiet:hover { border-color: var(--color-accent); }
+  .btn-quiet:active { transform: translateY(1px); }
+  .btn-quiet:disabled { opacity: 0.55; cursor: not-allowed; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+  /* Manifesto statements: the only uppercase display on the site. */
+  .statement {
+    font-family: var(--font-display); font-weight: var(--display-weight);
+    font-size: var(--text-section); line-height: 1.06; letter-spacing: -0.02em;
+    text-transform: uppercase; text-wrap: balance; max-width: 22ch; margin: 0;
+    overflow-wrap: break-word; min-width: 0;
+  }
+
+  /* A fact the owner has not supplied yet. */
+  .fill {
+    display: inline-block; padding: 0 var(--space-xs); color: var(--color-muted);
+    outline: 1px dashed var(--color-muted); outline-offset: 2px; border-radius: 2px;
+  }
+
+  /* The teal field band, once a page at most. */
+  .field { background: var(--color-field); color: var(--color-field-ink); --color-rule: var(--color-field-rule); --color-ink-2: var(--color-field-ink); --color-focus: var(--color-field-ink); }
+  .field a { color: var(--color-field-ink); }
+  .field .btn { background: var(--color-field-ink); color: var(--color-field); }
+  .field .btn:hover { background: color-mix(in oklab, var(--color-field-ink) 88%, var(--color-field)); }
+
+  .well { background: var(--color-paper-2); }
+}
+
+@layer utilities {
+  html.menu-open { overflow: hidden; }
+  @media (max-width: 60rem) { .hide-narrow { display: none !important; } }
+}
+
+/* Motion. Hidden start states apply only under html.js, so the page reads without scripts;
+   under reduced motion everything is shown at once. */
+@layer utilities {
+  /* While the intro curtain lifts, the page's first section waits for it. */
+  html.intro-run main > :first-child { --intro: 950ms; }
+
+  [data-reveal] { transition: opacity 0.9s var(--ease-out), transform 1.1s var(--ease-out), clip-path 1.2s var(--ease-out), filter 0.9s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms + var(--intro, 0ms)); }
+  .js [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(40px); }
+  .js [data-reveal="fade"]:not(.is-in) { transform: none; }
+  .js [data-reveal="clip"]:not(.is-in) { opacity: 1; transform: none; clip-path: inset(18% 0 0 0 round var(--radius-card)); }
+  [data-reveal="clip"].is-in { clip-path: inset(0 0 0 0 round var(--radius-card)); }
+  /* The whole image rises and settles to full size: it is scaled as one piece, never cropped. */
+  .js [data-reveal="zoom"]:not(.is-in) { transform: translateY(64px) scale(0.92); filter: blur(6px); }
+  .js [data-reveal="slide"]:not(.is-in) { transform: translateX(12vw); }
+
+  .split .w { display: inline-block; overflow: clip; overflow-clip-margin: 0.1em; vertical-align: top; padding-block: 0.04em 0.12em; margin-block: -0.04em -0.12em; }
+  .split .w > span { display: inline-block; transition: transform 1.1s var(--ease-out); transition-delay: calc(var(--wi) * 60ms + var(--d, 0ms) + var(--intro, 0ms)); }
+  .js .split:not(.is-in) .w > span { transform: translateY(110%) rotate(4deg); transform-origin: 0 100%; }
+
+  /* Magnetic buttons settle back smoothly (see motion/useMagnetic.js). */
+  .btn, .btn-quiet { transition-property: background-color, border-color, transform, translate; transition-duration: var(--dur-short), var(--dur-short), var(--dur-micro), 450ms; transition-timing-function: var(--ease-out); }
+
+  /* Reading progress, a hairline of accent across the top. */
+  .scroll-progress { display: none; }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .scroll-progress {
+        display: block; position: fixed; inset: 0 0 auto; height: 2px; z-index: calc(var(--z-sticky-nav) + 1);
+        background: var(--color-accent); transform-origin: 0 50%; pointer-events: none;
+        animation: progress linear both; animation-timeline: scroll(root);
+      }
+      @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+      /* Whole images drift against the scroll; nothing is scaled inside a mask, so nothing is cropped. */
+      .drift { animation: drift linear both; animation-timeline: view(); animation-range: cover; }
+      @keyframes drift { from { translate: 0 var(--drift, 48px); } to { translate: 0 calc(var(--drift, 48px) * -1); } }
+
+      /* A key image opens up to full size as it comes into view. */
+      .grow { animation: grow linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+      @keyframes grow { from { scale: 0.86; } }
+
+      /* Statements light up word by word as they pass through the viewport. */
+      .scroll-text { view-timeline: --st block; }
+      .scroll-text > span {
+        animation: word-on linear both; animation-timeline: --st;
+        animation-range: cover calc(18% + var(--k) * 34%) cover calc(24% + var(--k) * 34%);
+      }
+      @keyframes word-on { from { opacity: 0.16; } to { opacity: 1; } }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-reveal]:not(.is-in), .js .split:not(.is-in) .w > span { opacity: 1; transform: none; clip-path: none; filter: none; }
+  }
+}
+
+/* Route change: the old page sinks back and dims, the new one sweeps up over it on a rounded edge. */
+@layer base {
+  main { view-transition-name: page; }
+  ::view-transition-group(page) { animation-duration: 800ms; }
+  ::view-transition-old(page) { animation: page-out 700ms var(--ease-in-out) both; }
+  ::view-transition-new(page) { animation: page-in 800ms var(--ease-out) 80ms both; }
+  @keyframes page-out { to { opacity: 0.25; transform: translateY(-48px) scale(0.96); filter: blur(4px); } }
+  @keyframes page-in {
+    from { clip-path: inset(100% 0 0 0 round 48px 48px 0 0); transform: translateY(80px); }
+    to { clip-path: inset(0 0 0 0 round 0); transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(page), ::view-transition-new(page) { animation: none; }
+  }
+}

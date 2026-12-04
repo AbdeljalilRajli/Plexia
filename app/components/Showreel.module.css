@@ -1,0 +1,27 @@
+/* Hallmark · stamp, critique and waivers live in app/styles/global.css */
+@layer components {
+  .reel { --h: clamp(200px, 26vw, 400px); overflow: hidden; padding-block: var(--space-sm); }
+  .track { display: flex; width: max-content; animation: reel 70s linear infinite; }
+  .reel:hover .track, .reel:focus-within .track { animation-play-state: paused; }
+  .row { list-style: none; display: flex; gap: var(--space-md); padding-right: var(--space-md); flex-shrink: 0; }
+  .row li { width: calc(var(--h) * var(--ratio)); flex-shrink: 0; }
+  .item { display: grid; gap: var(--space-sm); text-decoration: none; color: inherit; border-radius: var(--radius-card); }
+  .item > div { transition: translate var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
+  .item:hover > div { translate: 0 -6px; box-shadow: var(--shadow-lift); }
+  .caption { display: flex; justify-content: space-between; gap: var(--space-md); font-size: var(--text-sm); }
+  .name { font-weight: 600; transition: color var(--dur-short) var(--ease-out); }
+  .item:hover .name { color: var(--color-accent); }
+  .kind { color: var(--color-muted); }
+  @keyframes reel { to { transform: translateX(-50%); } }
+
+  @media (max-width: 40rem) {
+    .reel { --h: 190px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reel { overflow-x: auto; scrollbar-width: thin; }
+    .track { animation: none; }
+    .row[aria-hidden] { display: none; }
+    .item > div { transition: none; }
+    .item:hover > div { translate: none; }
+  }
+}

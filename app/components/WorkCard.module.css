@@ -1,0 +1,36 @@
+/* Hallmark · stamp, critique and waivers live in app/styles/global.css */
+@layer components {
+  .card { min-width: 0; }
+  .link { display: grid; gap: var(--space-lg); text-decoration: none; color: inherit; border-radius: var(--radius-card); }
+  /* The cover keeps its own proportions; on hover the whole image lifts instead of zooming. */
+  .media { position: relative; border-radius: var(--radius-card); isolation: isolate; transition: translate var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
+  .link:hover .media { translate: 0 -6px; box-shadow: var(--shadow-lift); }
+  .link:active .media { translate: 0 -2px; }
+
+  .cursor {
+    position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none;
+    padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill);
+    background: var(--color-accent); color: var(--color-accent-ink); font-size: var(--text-sm); font-weight: 600; white-space: nowrap;
+    translate: calc(var(--mx, 50%) - 50%) calc(var(--my, 50%) - 50%);
+    scale: 0; transition: scale var(--dur-short) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .media { cursor: none; }
+    .link:hover .cursor { scale: 1; }
+  }
+  .link:focus-visible .cursor { scale: 1; translate: var(--space-md) var(--space-md); }
+
+  .meta { display: grid; gap: var(--space-xs); }
+  .titleRow { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-md); }
+  .client { font-size: var(--text-2xl); letter-spacing: -0.03em; transition: color var(--dur-short) var(--ease-out); }
+  .link:hover .client { color: var(--color-accent); }
+  .kind { font-size: var(--text-sm); color: var(--color-muted); }
+  .summary { margin: 0; color: var(--color-ink-2); max-width: 52ch; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin-top: var(--space-2xs); }
+  .tags li { font-size: var(--text-xs); padding: var(--space-2xs) var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); color: var(--color-ink-2); }
+  @media (prefers-reduced-motion: reduce) {
+    .link:hover .media, .link:active .media { translate: none; }
+    .media { transition: none; }
+    .cursor { transition: none; }
+  }
+}

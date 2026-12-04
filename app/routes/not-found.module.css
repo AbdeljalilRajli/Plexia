@@ -1,0 +1,8 @@
+/* Hallmark · stamp, critique and waivers live in app/styles/global.css */
+@layer pages {
+  .page { padding-block: var(--space-3xl) var(--section-gap); }
+  .grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; }
+  .text { display: grid; gap: var(--space-lg); }
+  .drawing :global(path) { opacity: 0; }
+  @media (max-width: 60rem) { .grid { grid-template-columns: 1fr; } }
+}

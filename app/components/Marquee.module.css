@@ -1,0 +1,18 @@
+@layer components {
+  .marquee { overflow: hidden; padding-block: var(--space-lg); }
+  .track { display: flex; width: max-content; animation: marquee var(--speed) linear infinite; }
+  .reverse .track { animation-direction: reverse; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .row { list-style: none; display: flex; flex-shrink: 0; }
+  .row li { display: flex; align-items: center; gap: var(--space-xl); padding-right: var(--space-xl); white-space: nowrap; }
+  .row span { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -0.035em; line-height: 1; }
+  .mark { width: auto; height: 0.7em; opacity: 0.9; }
+  .m .row span, .m .mark { font-size: var(--text-section); }
+  .m .mark { height: calc(var(--text-section) * 0.7); }
+  .l .row span { font-size: var(--text-hero); }
+  .l .mark { height: calc(var(--text-hero) * 0.6); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
+  }
+}
