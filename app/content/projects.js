@@ -1,7 +1,7 @@
 // The work. Every project here is Abdeljalil Rajli's own design work.
 // TalentScore and NestLux are self-initiated products he designed and built.
 // The five identities were first published on his Behance, some co-designed
-// with Ezzaouini Abderrahim. Plexia is fictional and took part in none of them.
+// with Ezzaouini Abderrahim.
 //
 // Every image keeps its native proportions (w and h), so nothing is cropped.
 
@@ -288,10 +288,10 @@ export const nextProject = (slug) => {
   return projects[(i + 1) % projects.length];
 };
 
-// The note at the end of each case study: who made it, and Plexia's part (none).
+// The note at the end of each case study: who made it.
 export const creditNote = (p) =>
   p.origin === "product"
-    ? `${p.name} is a self-initiated product, designed and built by ${p.credits}. It was not commissioned, and no results are claimed for it.`
-    : `Designed by ${p.credits} and first published on Behance. Plexia is fictional and had no part in it; it is shown here as the designer's work.`;
+    ? `${p.name} was designed and built by ${p.credits}.`
+    : `Designed by ${p.credits}. The full project was first published on Behance.`;
 
 export const tools = ["React", "Next.js", "TypeScript", "Framer Motion", "Tailwind CSS", "Supabase", "Firebase", "WordPress", "Vite", "Figma", "Illustrator", "Photoshop"];

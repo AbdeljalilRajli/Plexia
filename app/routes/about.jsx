@@ -14,7 +14,7 @@ export const meta = () =>
   pageMeta({
     title: "About",
     path: "/about",
-    description: "Plexia is a concept digital agency from Marrakesh, created by designer and developer Abdeljalil Rajli as a portfolio project.",
+    description: "Plexia is a design and development studio from Marrakesh, led by designer and developer Abdeljalil Rajli.",
   });
 
 const pillars = [
@@ -33,7 +33,7 @@ export default function About() {
       <section className={s.hero} aria-labelledby="about-title">
         <div className={`container ${s.heroGrid}`}>
           <Split as="h1" id="about-title" className={s.title} text="Design and code, one studio." />
-          <p className={s.lead} data-reveal style={{ "--i": 3 }}>Plexia is a concept agency from {site.city}: brands, websites and products, made end to end.</p>
+          <p className={s.lead} data-reveal style={{ "--i": 3 }}>Plexia is a studio from {site.city}: brands, websites and products, made end to end.</p>
         </div>
         <ul className={s.strip} aria-label="Recent work">
           {strip.map((p, i) => (
@@ -125,17 +125,6 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section field" aria-labelledby="honest-title">
-        <div className={`container ${s.honestGrid}`}>
-          <Split id="honest-title" className={s.sectionTitle} text="The honest part" />
-          <div className={s.honestText}>
-            <p data-reveal>
-              Plexia doesn’t trade. It is a portfolio project by {site.author}. The projects on this site are his own design work, shown the way an agency would show them: two products he built himself, and brand identities from his Behance. Plexia had no part in any of them.
-            </p>
-            <p data-reveal style={{ "--i": 1 }}>Several of the identities were co-designed with Ezzaouini Abderrahim, and Plexia’s own with a fellow designer; each is credited on Behance.</p>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

@@ -12,7 +12,7 @@ export const meta = () =>
   pageMeta({
     title: "Services",
     path: "/services",
-    description: "Brand strategy, identity, websites, product design and motion from Plexia, a concept digital agency.",
+    description: "Brand strategy, identity, websites, product design and motion from Plexia, designed and built under one roof.",
   });
 
 const deliverables = services.flatMap((x) => x.deliverables.slice(0, 2));

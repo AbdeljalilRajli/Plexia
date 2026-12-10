@@ -9,7 +9,8 @@ import useMagnetic from "./motion/useMagnetic.js";
 import Intro from "./components/Intro.jsx";
 
 export const links = () => [
-  { rel: "icon", type: "image/png", href: "/plexia-favicon.png" },
+  { rel: "icon", type: "image/png", href: "/plexia-mark.png" },
+  { rel: "apple-touch-icon", href: "/plexia-mark.png" },
   { rel: "preconnect", href: "https://api.fontshare.com" },
   { rel: "preconnect", href: "https://cdn.fontshare.com", crossOrigin: "anonymous" },
   { rel: "stylesheet", href: "https://api.fontshare.com/v2/css?f[]=switzer@400,600&display=swap" },

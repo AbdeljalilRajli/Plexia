@@ -8,7 +8,7 @@ export default function Marquee({ items, size = "m", speed = 40, reverse = false
       {items.map((it, i) => (
         <li key={i}>
           <span>{it}</span>
-          <img src="/plexia-favicon.png" alt="" width="64" height="64" className={s.mark} />
+          <img src="/plexia-mark.png" alt="" width="107" height="107" className={s.mark} />
         </li>
       ))}
     </ul>

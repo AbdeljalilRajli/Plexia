@@ -99,16 +99,8 @@ export const principles = [
 
 export const questions = [
   {
-    q: "Is Plexia a real agency?",
-    a: "No. Plexia is a concept agency created by Abdeljalil Rajli as a portfolio project. The projects are his own design and development work, shown the way an agency would show them.",
-  },
-  {
-    q: "Are the projects client work?",
-    a: "They are Abdeljalil's own design work. TalentScore and NestLux are products he designed and built himself. The brand identities were first published on his Behance, some co-designed with Ezzaouini Abderrahim. Plexia had no part in any of them, and no results or reviews are claimed.",
-  },
-  {
-    q: "Can I work with the people behind it?",
-    a: "Yes. Messages sent through the contact page reach Abdeljalil directly, and he is happy to talk about real projects.",
+    q: "Who will I be talking to?",
+    a: "Abdeljalil Rajli, the designer and developer behind Plexia. Messages sent through the contact page reach him directly.",
   },
   {
     q: "What do you build with?",
@@ -134,7 +126,7 @@ export const serviceQuestions = [
     a: "Positioning and key messages, yes. Long-form content works best when your team writes it and we shape it.",
   },
   {
-    q: "Is any of this for hire?",
-    a: "Plexia is a concept agency, so it takes no clients. The designer behind it does, and the contact page reaches him.",
+    q: "How do we start?",
+    a: "Send a few lines through the contact page about what you are making. You get a reply by email with questions or a next step.",
   },
 ];

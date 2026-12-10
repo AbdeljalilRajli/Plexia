@@ -1,8 +1,8 @@
 /* Hallmark · shape: Agency (/), Grid and index (/work), Case study (/work/*), Sticky rows (/services), Statement (/about), Form (/contact) · genre: modern-minimal · theme: brand · redesign: full
- * paper: oklch(24% 0.006 190) · accent: oklch(79% 0.135 180) · display: Unbounded · body: Switzer · hero: headline over a reel of project screens (/), split headline (other pages) · nav: edge-aligned, three roll-hover links, mode switch, a filled "Start a project"; on mobile a teal card that opens as a circle from the toggle · footer: one closing marquee band that is the page's only closing action (skipped on /contact), then four link columns and the disclosure
+ * paper: oklch(24% 0.006 190) · accent: oklch(79% 0.135 180) · display: Unbounded · body: Switzer · hero: headline over a reel of project screens (/), split headline (other pages) · nav: edge-aligned, three roll-hover links, mode switch, a filled "Start a project"; on mobile a teal card that opens as a circle from the toggle · footer: one closing marquee band that is the page's only closing action (skipped on /contact), then four link columns and the credits
  * axes: dark/geometric-sans/chromatic-teal · posture: Committed (one teal field band a page at most) · contrast: pass · fold: pass · v2.0.0
  * job: hire (the action is "Start a project", in the nav, the hero and the footer band) · brand: Plexia (palette board, Behance) · imagery: the designer's own work shown whole, two product screens (TalentScore, NestLux) and five Behance identities (Cortex IT, Le Palais d'Aya, Wire Up, Hayve, Aquilla), the Hairline mark figure on /about · motion: word-rise headings, clip and fade reveals, scroll-linked drift, marquee bands, sticky stacking process cards, view transitions, all with reduced-motion fallbacks · signature: the showreel under the hero, every project whole at one height */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, an agency page argues little by default; each case study argues with a challenge, an approach and the shipped product, and the footer, FAQ and case notes say plainly that the agency is fictional and the work self-initiated */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, an agency page argues little by default; each case study argues with a challenge, an approach and the shipped product, and every case study ends with who designed it */
 /* Hallmark · waive 1 · --font-display: Unbounded Variable · it stands in for ND Gambit, the Plexia wordmark face, which has no web licence here */
 
 @layer reset, base, components, pages, utilities;
@@ -159,7 +159,9 @@
 
 /* Route change: the old page sinks back and dims, the new one sweeps up over it on a rounded edge. */
 @layer base {
-  main { view-transition-name: page; }
+  /* main paints its own paper: without it the new page's snapshot is transparent
+     (its reveals have not run yet) and the old page shows through it. */
+  main { view-transition-name: page; background: var(--color-paper); }
   ::view-transition-group(page) { animation-duration: 800ms; }
   ::view-transition-old(page) { animation: page-out 700ms var(--ease-in-out) both; }
   ::view-transition-new(page) { animation: page-in 800ms var(--ease-out) 80ms both; }

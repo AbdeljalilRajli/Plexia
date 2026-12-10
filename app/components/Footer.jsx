@@ -66,7 +66,6 @@ export default function Footer() {
         </div>
 
         <div className={s.base}>
-          <p className={s.disclosure}>{site.disclosure}</p>
           <details className={s.credits}>
             <summary>Credits</summary>
             <ul>

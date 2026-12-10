@@ -10,7 +10,7 @@ export const meta = () =>
   pageMeta({
     title: "Start a project",
     path: "/contact",
-    description: "Tell Plexia about your project. Plexia is a concept agency: messages reach its designer, Abdeljalil Rajli.",
+    description: "Tell Plexia about your brand, website or product. Every message is read and answered by email.",
   });
 
 const steps = [

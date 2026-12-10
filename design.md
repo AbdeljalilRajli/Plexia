@@ -4,12 +4,12 @@ This file fixes the system the site is built in. New pages follow it; changing i
 
 ## What the site is
 
-Plexia is a **fictional digital agency**: a portfolio project by Abdeljalil Rajli. The site is built like a real agency site (work, services, about, contact). The projects it shows are Abdeljalil's own design work: two self-initiated products (TalentScore, NestLux) and five brand identities from his Behance (Cortex IT, Le Palais d'Aya, Wire Up, Hayve, Aquilla). The footer, the FAQ, every case study and the About page say so plainly, and that Plexia had no part in them.
+Plexia is a digital agency site (work, services, about, contact) designed and built by Abdeljalil Rajli. The projects it shows are his own design work: two products he designed and built (TalentScore, NestLux) and five brand identities from his Behance (Cortex IT, Le Palais d'Aya, Wire Up, Hayve, Aquilla). The site does not call itself fictional; it credits who made each project instead.
 
 ## Honesty rules (never break)
 
 - No invented metrics, results, testimonials or client logos. Case studies describe a challenge, an approach and what was made, never outcomes.
-- No project is presented as a Plexia commission. Each case study ends with a credit note (`creditNote` in `projects.js`): self-initiated for the products; designer and co-designer, first published on Behance, for the identities.
+- Every case study names who designed it (`credits`) and ends with a credit note (`creditNote` in `projects.js`); identities co-designed with Ezzaouini Abderrahim always credit him.
 - **Images are never cropped.** `Shot` gives every frame its image's own `w / h`; motion moves whole images (lift, drift) and never scales them inside a mask.
 - The contact form never claims to have sent anything it did not send.
 
